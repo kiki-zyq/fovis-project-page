@@ -1,6 +1,8 @@
 # FOVIS project page
 
-Private draft of the project homepage for **FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning**.
+Project homepage for **FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning**.
+
+Website: https://kiki-zyq.github.io/fovis-project-page/
 
 ## Local preview
 
@@ -25,7 +27,7 @@ The visualization currently contains one baseball-field example. The result tabl
 
 No paper PDF is included, including in the repository's initial history. The paper title is retained on the page; its link and resource controls are left empty for the official paper URL.
 
-This repository is a private draft. GitHub Pages and automatic deployment are not configured. Publication will be set up only after a later explicit request.
+The public website is deployed from `dist/` through `.github/workflows/pages.yml`. Pushes to `main` publish the latest website automatically; the workflow can also be run manually from the Actions tab. A validation step rejects PDF files in the publishing directory. Only `dist/` is included in the website artifact.
 
 ## Assets
 
