@@ -1,0 +1,9 @@
+*.[pP][dD][fF]
+.openai/
+.preview/
+research/
+node_modules/
+*.log
+*.tar.gz
+.env
+.env.*

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12221d">
+  <title>FOVIS — Foveated Vision for Remote Sensing Reasoning</title>
+  <meta name="description" content="Foveated vision for ultra-high-resolution remote sensing reasoning. Explore FOVIS, question-guided routing, and Foveated Attention.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="FOVIS home"><span class="brand-icon" aria-hidden="true"><i></i></span>FOVIS<span class="brand-descriptor">A closer look.</span></a>
+  <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a></nav>
+</header>
+<main>
+  <section class="hero" id="overview">
+    <div class="hero-scene" aria-hidden="true"><img src="assets/landscape.webp" alt="" fetchpriority="high"><div class="scene-grid"></div><div class="focus-marker"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="focus-cross"></div><span class="focus-label">FOVEATED VISION</span></div><div class="scene-meta"><span>GLOBAL CONTEXT</span><span>LOCAL PRECISION</span></div></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> FOVEATED VISION · REMOTE SENSING</p>
+      <h1><span>FOVIS: FOveated VISion</span> <span>for Ultra-High-Resolution</span> <em>Remote Sensing Reasoning</em></h1>
+      <p class="hero-description">Native selective computation for remote sensing.<br>See the whole. Focus on what matters.</p>
+      <div class="hero-actions"><a href="#explore" class="button button-lime"><span class="target-icon" aria-hidden="true"></span>Explore foveated vision</a></div>
+    </div>
+    <div class="hero-bottom"><span class="manuscript-label">RESEARCH MANUSCRIPT</span><p>Anonymous authors</p><a href="#method" class="scroll-label">SCROLL TO DISCOVER<span class="scroll-line" aria-hidden="true"></span></a></div>
+  </section>
+
+  <section class="metric-strip" aria-label="Research at a glance"><div><strong>18.2<span>%</span></strong><p>Relative accuracy gain on XLRS-Bench<br>over Qwen3-VL-8B</p></div><div><strong>3<span>/3</span></strong><p>Highest reported scores on<br>the three benchmarks shown below</p></div><div><strong>4.3<span>%</span></strong><p>Lower end-to-end latency<br>at 10K × 10K resolution</p></div><div><strong>10K<span> × </span>10K</strong><p>Resolution used for<br>the large-image latency study</p></div></section>
+
+  <section class="intro section-pad" id="method">
+    <div class="section-label">THE IDEA</div>
+    <div class="intro-copy"><h2>Intelligence is knowing<br><em>where to look.</em></h2><div class="two-column-copy"><p>In a vast satellite image, the answer may depend on a roof, a handful of vehicles, or the relationship between distant objects. Processing every detail equally is expensive. Discarding detail too early can lose the evidence.</p><p>Inspired by human foveal vision, FOVIS brings selective computation inside the model. It uses the question to route attention toward a few relevant spatial chunks, then reasons over the selected evidence.</p></div></div>
+  </section>
+
+  <section class="method-section section-pad">
+    <div class="section-heading"><div><p class="eyebrow">THE MECHANISM</p><h2>One scene. <em>Foveated Attention.</em></h2></div><button class="subtle-button" id="open-architecture">View full architecture <span class="expand-icon" aria-hidden="true">⤢</span></button></div>
+    <div class="pipeline">
+      <article class="pipeline-step"><div class="diagram image-diagram"><img src="assets/landscape.webp" alt="Satellite view of a river and surrounding buildings"><div class="image-chunks"></div></div><p class="step-label">PRESERVE THE SCENE</p><h3>Spatial chunks</h3><p>Organize visual tokens into 2D spatial chunks while retaining the image’s spatial structure.</p></article>
+      <article class="pipeline-step"><div class="diagram routing-diagram"><img src="assets/foveal-routing.svg?v=2" alt="Affinity-based scoring and intent-guided scoring combine to select spatial chunks"></div><p class="step-label">LET THE QUESTION GUIDE</p><h3>Foveal Routing</h3><p>Combine affinity-based scoring and intent-guided scoring to select task-relevant context.</p></article>
+      <article class="pipeline-step"><div class="diagram attention-diagram"><div class="token-grid" aria-hidden="true"></div><div class="attention-caption">Selected context + current chunk</div></div><p class="step-label">COMPUTE WHERE IT COUNTS</p><h3>Foveated Attention</h3><p>Apply exact token-level attention over the current chunk and a small set of routed chunks.</p></article>
+    </div>
+    <div class="method-footnote"><span class="small-target" aria-hidden="true"></span><p>Built on Qwen3-VL-8B. The first three decoder layers retain full attention; upper layers use Foveated Attention.</p><span class="mono">c = 256 &nbsp; k = 3 &nbsp; α = 0.3</span></div>
+  </section>
+
+  <section class="explore section-pad" id="explore">
+    <div class="section-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Small details.<br><em>Meaningful answers.</em></h2></div><p class="section-description">An example from the paper.<br>Slide between the scene and its attention map.</p></div>
+    <div class="example-layout single-example" id="example-panel" role="region" aria-label="Baseball field attention visualization">
+      <div class="compare-wrap"><div class="compare-image" style="--split:50%"><img id="scene-img" src="assets/baseball.webp" alt="Satellite image containing a small baseball field"><div class="attention-overlay"><img id="attention-img" src="assets/baseball-attention.webp" alt="Layer 16 attention map emphasizing the baseball field"></div><div class="compare-divider"><span>‹ &nbsp; ›</span></div><span class="image-badge badge-left">ATTENTION MAP</span><span class="image-badge badge-right">ORIGINAL SCENE</span></div><div class="compare-control"><label for="attention-range">Reveal attention</label><input type="range" id="attention-range" min="0" max="100" value="50"><output for="attention-range" id="range-output">50%</output></div></div>
+      <div class="example-story" aria-live="polite"><div class="example-question"><span class="eyebrow">THE QUESTION</span><h3 id="example-question">The image shows a red-and-green outdoor area arranged regularly. What is its most likely purpose?</h3></div><div class="evidence-row"><img id="detail-img" src="assets/baseball-detail.webp" alt="Close view of the red and green baseball field"><div><span class="eyebrow">THE EVIDENCE</span><p id="example-evidence">A small diamond-shaped field reveals the purpose of the space.</p></div></div><div class="answer-box"><span class="eyebrow">FOVIS ANSWER</span><p id="example-answer">For playing baseball.</p></div><p class="example-note">Recorded example and attention visualization from the paper, at Transformer layer 16. This is an interactive figure, not live model inference.</p></div>
+    </div>
+  </section>
+
+  <section class="results section-pad" id="results">
+    <div class="section-heading"><div><p class="eyebrow">THE RESULTS</p><h2>A sharper focus.<br><em>A stronger result.</em></h2></div><div class="result-callout"><strong>+18.2<span>%</span></strong><p>relative accuracy gain on XLRS-Bench<br>vs. Qwen3-VL-8B</p></div></div>
+    <div class="results-grid"><div class="chart-panel"><div class="chart-top"><h3>Performance at a glance</h3><label class="select-wrap"><span class="sr-only">Choose benchmark</span><select id="benchmark-select"><option value="xlrs">XLRS-Bench</option><option value="mme">MME-RW-RS</option><option value="lrs">LRS-VQA</option></select></label></div><div class="chart-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span></div><div id="bar-chart" aria-live="polite"></div><p class="chart-caption">Accuracy (%) · Selected comparison methods · Higher is better</p></div><div class="result-text"><p class="eyebrow">NATIVE SELECTIVE COMPUTATION</p><h3>Better reasoning,<br>competitive efficiency.</h3><p>FOVIS reports the highest scores among the compared methods on XLRS-Bench, MME-RW-RS, and LRS-VQA.</p><div class="latency"><strong>156.15<span>s / image</span></strong><p>At 10K × 10K resolution,<br>compared with 163.13 s for the base model.</p></div><p class="muted small">The large-image latency study reports a 4.3% end-to-end reduction. Timing depends on the evaluation setting.</p></div></div>
+    <details class="results-table"><summary>Compare all reported methods <span aria-hidden="true">+</span></summary><div class="table-scroll"><table><caption>Accuracy (%) on the three selected benchmarks, from Table 1 of the supplied manuscript.</caption><thead><tr><th scope="col">Model</th><th scope="col">MME-RW-RS</th><th scope="col">LRS-VQA</th><th scope="col">XLRS-Bench</th></tr></thead><tbody id="results-table-body"></tbody></table></div></details><p class="results-source">All values are reported in the supplied manuscript. Relative gains are not percentage-point gains.</p>
+  </section>
+
+
+  <section class="paper-section section-pad" id="paper"><div class="paper-orbit" aria-hidden="true"><div></div><div></div><div></div><span></span></div><div class="paper-content"><p class="eyebrow">THE PAPER</p><h2 class="paper-title">FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning</h2><!-- Reserved for the official paper link. --><p class="release-note">Anonymous manuscript</p></div></section>
+</main>
+<footer><a href="#" class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span>FOVIS</a><p>See the whole. Focus on what matters.</p><a href="#overview">Back to top</a></footer>
+<dialog id="architecture-dialog" aria-labelledby="architecture-title"><div class="dialog-heading"><h2 id="architecture-title">FOVIS architecture</h2><button id="close-architecture" aria-label="Close architecture">×</button></div><img src="assets/architecture.png" alt="FOVIS pipeline: native resolution input, visual encoder and language decoder; affinity and intent scoring route chunks to foveated attention."><p>Original architecture illustration from the supplied manuscript.</p></dialog>
+</body>
+</html>
