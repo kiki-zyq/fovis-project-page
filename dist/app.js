@@ -40,6 +40,6 @@ document.querySelector('#results-table-body').innerHTML = models.map(row => `<tr
 const tokenGrid = document.querySelector('.token-grid');
 for (let i=0;i<54;i++) { const cell = document.createElement('i'); if ([10,11,19,20,33,34,42,43].includes(i)) cell.className = 'selected'; if ([48,49,50,51,52,53].includes(i)) cell.className = 'current'; tokenGrid.append(cell); }
 const dialog = document.querySelector('#architecture-dialog');
-document.querySelector('#open-architecture').addEventListener('click', () => dialog.showModal());
+document.querySelectorAll('[data-open-architecture]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
 document.querySelector('#close-architecture').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const b = dialog.getBoundingClientRect(); if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close(); } });

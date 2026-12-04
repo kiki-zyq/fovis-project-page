@@ -6,8 +6,8 @@
   <title>FOVIS — Foveated Vision for Remote Sensing Reasoning</title>
   <meta name="description" content="Foveated vision for ultra-high-resolution remote sensing reasoning. Explore FOVIS, question-guided routing, and Foveated Attention.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to content</a>
@@ -35,7 +35,12 @@
   </section>
 
   <section class="method-section section-pad">
-    <div class="section-heading"><div><p class="eyebrow">THE MECHANISM</p><h2>One scene. <em>Foveated Attention.</em></h2></div><button class="subtle-button" id="open-architecture">View full architecture <span class="expand-icon" aria-hidden="true">⤢</span></button></div>
+    <div class="section-heading"><div><p class="eyebrow">THE MECHANISM</p><h2>One scene. <em>Foveated Attention.</em></h2></div><button class="subtle-button" id="open-architecture" data-open-architecture aria-haspopup="dialog" aria-controls="architecture-dialog">View full architecture <span class="expand-icon" aria-hidden="true">⤢</span></button></div>
+    <figure class="architecture-figure">
+      <button class="architecture-preview" data-open-architecture aria-label="Enlarge the FOVIS architecture figure" aria-haspopup="dialog" aria-controls="architecture-dialog">
+        <img src="assets/architecture.png" width="1288" height="663" loading="lazy" alt="FOVIS architecture from the paper: native-resolution input and the Qwen3 decoder, affinity-based and intent-guided scoring for Foveal Routing, and Foveated Attention over the current and selected chunks.">
+      </button>
+    </figure>
     <div class="pipeline">
       <article class="pipeline-step"><div class="diagram image-diagram"><img src="assets/landscape.webp" alt="Satellite view of a river and surrounding buildings"><div class="image-chunks"></div></div><p class="step-label">PRESERVE THE SCENE</p><h3>Spatial chunks</h3><p>Organize visual tokens into 2D spatial chunks while retaining the image’s spatial structure.</p></article>
       <article class="pipeline-step"><div class="diagram routing-diagram"><img src="assets/foveal-routing.svg?v=2" alt="Affinity-based scoring and intent-guided scoring combine to select spatial chunks"></div><p class="step-label">LET THE QUESTION GUIDE</p><h3>Foveal Routing</h3><p>Combine affinity-based scoring and intent-guided scoring to select task-relevant context.</p></article>
@@ -59,9 +64,9 @@
   </section>
 
 
-  <section class="paper-section section-pad" id="paper"><div class="paper-orbit" aria-hidden="true"><div></div><div></div><div></div><span></span></div><div class="paper-content"><p class="eyebrow">THE PAPER</p><h2 class="paper-title">FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning</h2><!-- Reserved for the official paper link. --><p class="release-note">Anonymous manuscript</p></div></section>
+  <section class="paper-section section-pad" id="paper"><div class="paper-orbit" aria-hidden="true"><div></div><div></div><div></div><span></span></div><div class="paper-content"><p class="eyebrow">THE PAPER</p><h2 class="paper-title">FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning</h2><!-- Reserved for the official paper link. --></div></section>
 </main>
 <footer><a href="#" class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span>FOVIS</a><p>See the whole. Focus on what matters.</p><a href="#overview">Back to top</a></footer>
-<dialog id="architecture-dialog" aria-labelledby="architecture-title"><div class="dialog-heading"><h2 id="architecture-title">FOVIS architecture</h2><button id="close-architecture" aria-label="Close architecture">×</button></div><img src="assets/architecture.png" alt="FOVIS pipeline: native resolution input, visual encoder and language decoder; affinity and intent scoring route chunks to foveated attention."><p>Original architecture illustration from the supplied manuscript.</p></dialog>
+<dialog id="architecture-dialog" aria-labelledby="architecture-title"><div class="dialog-heading"><h2 id="architecture-title">FOVIS architecture</h2><button id="close-architecture" aria-label="Close architecture">×</button></div><div class="architecture-detail" tabindex="0" role="region" aria-label="Full architecture figure; scroll horizontally to see all details"><img src="assets/architecture.png" width="1288" height="663" alt="FOVIS pipeline: native resolution input, visual encoder and language decoder; affinity-based and intent-guided scoring route chunks to Foveated Attention."></div><p>Original architecture illustration from the paper.</p></dialog>
 </body>
 </html>

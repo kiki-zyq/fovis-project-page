@@ -66,3 +66,11 @@
 .paper-content .paper-title{max-width:880px;margin:22px auto;font-size:clamp(28px,3vw,40px);line-height:1.2;text-wrap:balance}
 
 .example-layout.single-example{padding-top:0}
+
+.architecture-figure{margin:0 0 48px}
+.architecture-preview{display:block;width:100%;padding:clamp(12px,2vw,26px);background:#fff;border:1px solid var(--line);border-radius:4px;cursor:zoom-in;transition:border-color .2s}
+.architecture-preview:hover{border-color:#9eaa94}
+.architecture-preview img{width:100%;height:auto}
+.architecture-detail{overflow-x:auto;background:#fff;overscroll-behavior-x:contain}
+.architecture-detail img{width:100%;min-width:960px;max-width:none;height:auto}
+@media(max-width:760px){.architecture-figure{margin-bottom:36px}.architecture-preview{padding:10px}}
