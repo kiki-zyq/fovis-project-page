@@ -66,6 +66,19 @@
 .paper-content .paper-title{max-width:880px;margin:22px auto;font-size:clamp(28px,3vw,40px);line-height:1.2;text-wrap:balance}
 
 .example-layout.single-example{padding-top:0}
+.tennis-example{align-items:start}
+.tennis-example .compare-image{aspect-ratio:1}
+.tennis-example .compare-image>img,.tennis-example .attention-overlay>img{object-fit:contain}
+.detail-marker{position:absolute;left:62.8%;top:79.7%;width:4.5%;height:4.5%;border:2px solid #f5ffd8;box-shadow:0 0 0 1px #17251f80;pointer-events:none}
+.compare-caption{font-size:13px;color:#5f6b55;line-height:1.6}
+.compare-caption strong{font-weight:500;color:var(--ink)}
+.example-options{margin:15px 0 22px;font-size:14px;color:#5f6b55}
+.example-options span{padding:0 8px;color:#8b977f}
+.tennis-example .answer-box{margin-top:0}
+.evidence-detail{margin:26px 0 0;max-width:320px}
+.evidence-detail>a{display:block;border:1px solid #cbd5c0;border-radius:3px;overflow:hidden;cursor:zoom-in}
+.evidence-detail img{width:100%;height:auto}
+@media(max-width:760px){.evidence-detail{max-width:none}.tennis-example .example-question h3{font-size:28px}.example-options span{padding:0 5px}}
 
 .architecture-figure{margin:0 0 48px}
 .architecture-preview{display:block;width:100%;padding:clamp(12px,2vw,26px);background:#fff;border:1px solid var(--line);border-radius:4px;cursor:zoom-in;transition:border-color .2s}

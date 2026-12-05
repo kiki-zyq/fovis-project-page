@@ -6,7 +6,7 @@
   <title>FOVIS — Foveated Vision for Remote Sensing Reasoning</title>
   <meta name="description" content="Foveated vision for ultra-high-resolution remote sensing reasoning. Explore FOVIS, question-guided routing, and Foveated Attention.">
   <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="app.js?v=5" defer></script>
 </head>
 <body>
@@ -50,10 +50,27 @@
   </section>
 
   <section class="explore section-pad" id="explore">
-    <div class="section-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Small details.<br><em>Meaningful answers.</em></h2></div><p class="section-description">An example from the paper.<br>Slide between the scene and its attention map.</p></div>
-    <div class="example-layout single-example" id="example-panel" role="region" aria-label="Baseball field attention visualization">
-      <div class="compare-wrap"><div class="compare-image" style="--split:50%"><img id="scene-img" src="assets/baseball.webp" alt="Satellite image containing a small baseball field"><div class="attention-overlay"><img id="attention-img" src="assets/baseball-attention.webp" alt="Layer 16 attention map emphasizing the baseball field"></div><div class="compare-divider"><span>‹ &nbsp; ›</span></div><span class="image-badge badge-left">ATTENTION MAP</span><span class="image-badge badge-right">ORIGINAL SCENE</span></div><div class="compare-control"><label for="attention-range">Reveal attention</label><input type="range" id="attention-range" min="0" max="100" value="50"><output for="attention-range" id="range-output">50%</output></div></div>
-      <div class="example-story" aria-live="polite"><div class="example-question"><span class="eyebrow">THE QUESTION</span><h3 id="example-question">The image shows a red-and-green outdoor area arranged regularly. What is its most likely purpose?</h3></div><div class="evidence-row"><img id="detail-img" src="assets/baseball-detail.webp" alt="Close view of the red and green baseball field"><div><span class="eyebrow">THE EVIDENCE</span><p id="example-evidence">A small diamond-shaped field reveals the purpose of the space.</p></div></div><div class="answer-box"><span class="eyebrow">FOVIS ANSWER</span><p id="example-answer">For playing baseball.</p></div><p class="example-note">Recorded example and attention visualization from the paper, at Transformer layer 16. This is an interactive figure, not live model inference.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Small details.<br><em>Meaningful answers.</em></h2></div><p class="section-description">A recorded FOVIS example.<br>Slide between the scene and its attention map.</p></div>
+    <div class="example-layout single-example tennis-example" id="example-panel" role="region" aria-label="Red tennis courts attention visualization">
+      <div class="compare-wrap">
+        <div class="compare-image" style="--split:75%">
+          <img id="scene-img" src="assets/tennis-scene.webp" width="1800" height="1800" loading="lazy" alt="Full satellite scene containing two small red tennis courts in the bottom-right area">
+          <div class="attention-overlay"><img id="attention-img" src="assets/tennis-attention.webp" width="1800" height="1800" loading="lazy" alt="Layer 16 mean attention for the question tokens red, tennis, and courts"></div>
+          <span class="detail-marker" aria-hidden="true"></span>
+          <div class="compare-divider"><span>‹ &nbsp; ›</span></div>
+          <span class="image-badge badge-left">ATTENTION MAP</span><span class="image-badge badge-right">ORIGINAL SCENE</span>
+        </div>
+        <div class="compare-control"><label for="attention-range">Reveal attention</label><input type="range" id="attention-range" min="0" max="100" value="75"><output for="attention-range" id="range-output">75%</output></div>
+        <p class="compare-caption">Mean attention for <strong>red + tennis + courts</strong> · Layer 16</p>
+      </div>
+      <div class="example-story">
+        <div class="example-question"><span class="eyebrow">THE QUESTION</span><h3 id="example-question">How many red tennis courts are there in the bottom right corner of the picture?</h3></div>
+        <p class="example-options">(A) 2 <span>·</span> (B) 5 <span>·</span> (C) 4 <span>·</span> (D) 3</p>
+        <div class="answer-box"><span class="eyebrow">FOVIS ANSWER</span><p id="example-answer">(A) 2 red tennis courts.</p></div>
+        <figure class="evidence-detail">
+          <a href="assets/tennis-detail.webp" target="_blank" rel="noopener" aria-label="Open the zoomed-in attention map"><img id="detail-img" src="assets/tennis-detail.webp" width="1000" height="1000" loading="lazy" alt="Zoomed-in mean attention showing the two red tennis courts side by side"></a>
+        </figure>
+      </div>
     </div>
   </section>
 

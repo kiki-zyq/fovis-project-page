@@ -21,7 +21,7 @@ Open http://127.0.0.1:4174/.
 - `dist/app.js`: attention comparison, benchmark chart, and architecture dialog.
 - `dist/assets/`: the images and locally hosted fonts used by the page.
 
-The visualization currently contains one baseball-field example. The result table covers XLRS-Bench, MME-RW-RS, and LRS-VQA. The mechanism labels use **Foveated Attention**, **Affinity-based scoring**, and **Intent-guided scoring**.
+The visualization contains one red-tennis-court counting example from XLRS-Bench-lite: the recorded FOVIS answer is **(A) 2**. The slider compares the complete scene with mean attention for `red`, `tennis`, and `courts` at decoder layer 16. The enlarged detail uses the same attention scale and corresponds to the outlined area. The result table covers XLRS-Bench, MME-RW-RS, and LRS-VQA. The mechanism labels use **Foveated Attention**, **Affinity-based scoring**, and **Intent-guided scoring**.
 
 ## Paper and publication
 
