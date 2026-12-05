@@ -21,10 +21,8 @@
     <div class="hero-content">
       <p class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> FOVEATED VISION · REMOTE SENSING</p>
       <h1><span>FOVIS: FOveated VISion</span> <span>for Ultra-High-Resolution</span> <em>Remote Sensing Reasoning</em></h1>
-      <p class="hero-description">Native selective computation for remote sensing.<br>See the whole. Focus on what matters.</p>
-      <div class="hero-actions"><a href="#explore" class="button button-lime"><span class="target-icon" aria-hidden="true"></span>Explore foveated vision</a></div>
     </div>
-    <div class="hero-bottom"><span class="manuscript-label">RESEARCH MANUSCRIPT</span><p>Anonymous authors</p><a href="#method" class="scroll-label">SCROLL TO DISCOVER<span class="scroll-line" aria-hidden="true"></span></a></div>
+    <div class="hero-bottom"><a href="#method" class="scroll-label">SCROLL TO DISCOVER<span class="scroll-line" aria-hidden="true"></span></a></div>
   </section>
 
   <section class="metric-strip" aria-label="Research at a glance"><div><strong>18.2<span>%</span></strong><p>Relative accuracy gain on XLRS-Bench<br>over Qwen3-VL-8B</p></div><div><strong>3<span>/3</span></strong><p>Highest reported scores on<br>the three benchmarks shown below</p></div><div><strong>4.3<span>%</span></strong><p>Lower end-to-end latency<br>at 10K × 10K resolution</p></div><div><strong>10K<span> × </span>10K</strong><p>Resolution used for<br>the large-image latency study</p></div></section>
@@ -75,7 +73,7 @@
   </section>
 
   <section class="results section-pad" id="results">
-    <div class="section-heading"><div><p class="eyebrow">THE RESULTS</p><h2>A sharper focus.<br><em>A stronger result.</em></h2></div><div class="result-callout"><strong>+18.2<span>%</span></strong><p>relative accuracy gain on XLRS-Bench<br>vs. Qwen3-VL-8B</p></div></div>
+    <div class="section-heading"><div><p class="eyebrow">THE RESULTS</p><h2>A sharper focus.<br><em>A stronger result.</em></h2></div></div>
     <div class="results-grid"><div class="chart-panel"><div class="chart-top"><h3>Performance at a glance</h3><label class="select-wrap"><span class="sr-only">Choose benchmark</span><select id="benchmark-select"><option value="xlrs">XLRS-Bench</option><option value="mme">MME-RW-RS</option><option value="lrs">LRS-VQA</option></select></label></div><div class="chart-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span></div><div id="bar-chart" aria-live="polite"></div><p class="chart-caption">Accuracy (%) · Selected comparison methods · Higher is better</p></div><div class="result-text"><p class="eyebrow">NATIVE SELECTIVE COMPUTATION</p><h3>Better reasoning,<br>competitive efficiency.</h3><p>FOVIS reports the highest scores among the compared methods on XLRS-Bench, MME-RW-RS, and LRS-VQA.</p><div class="latency"><strong>156.15<span>s / image</span></strong><p>At 10K × 10K resolution,<br>compared with 163.13 s for the base model.</p></div><p class="muted small">The large-image latency study reports a 4.3% end-to-end reduction. Timing depends on the evaluation setting.</p></div></div>
     <details class="results-table"><summary>Compare all reported methods <span aria-hidden="true">+</span></summary><div class="table-scroll"><table><caption>Accuracy (%) on the three selected benchmarks, from Table 1 of the supplied manuscript.</caption><thead><tr><th scope="col">Model</th><th scope="col">MME-RW-RS</th><th scope="col">LRS-VQA</th><th scope="col">XLRS-Bench</th></tr></thead><tbody id="results-table-body"></tbody></table></div></details><p class="results-source">All values are reported in the supplied manuscript. Relative gains are not percentage-point gains.</p>
   </section>
